@@ -1,4 +1,4 @@
-# 🚀 Frontier AI Benchmark & Stress-Test Suite (Ultra-Hard Edition)
+# 🚀 Frontier AI Benchmark & Stress-Test Suite (Ultra-Hard 15-Category Edition)
 
 Welcome to the **Frontier AI Benchmark & Stress-Test Suite**. This repository contains an elite, hyper-rigorous collection of **production-grade engineering prompts** designed to evaluate, stress-test, and break state-of-the-art LLMs and Agentic AI systems (e.g. Gemini 1.5/2.0/3.0, Claude 3.5 Sonnet / 3.7 Opus, GPT-4o / o1 / o3-mini, DeepSeek-R1, Llama 3.3).
 
@@ -15,20 +15,25 @@ Every prompt in this suite enforces:
 
 ---
 
-## 📂 Master Benchmark Category Index
+## 📂 Master 15-Category Benchmark Index
 
-| Category File | Target Domain & Focus Area | Prompts Count | Difficulty Tier |
-|---|---|---|---|
-| 01. [`01_TERMINAL_AND_SHELL_BENCHMARKS.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/01_TERMINAL_AND_SHELL_BENCHMARKS.md) | Async CLI pipelines, POSIX process signals, procfs inspection, log analysis, TUI apps | 5 Prompts | Expert / Nightmare |
-| 02. [`02_UI_UX_AND_AESTHETICS_BENCHMARKS.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/02_UI_UX_AND_AESTHETICS_BENCHMARKS.md) | Glassmorphic design tokens, WebGL audio shaders, dynamic SVG math graphs, fluid micro-animations | 5 Prompts | Expert / Nightmare |
-| 03. [`03_CORE_LOGIC_AND_ALGORITHMS_BENCHMARKS.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/03_CORE_LOGIC_AND_ALGORITHMS_BENCHMARKS.md) | Custom compiler AST parsers, zero-copy lock-free ring buffers, Raft consensus, DAG task engines | 5 Prompts | Expert / Frontier |
-| 04. [`04_SYSTEM_ARCHITECTURE_AND_REFACTORING_BENCHMARKS.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/04_SYSTEM_ARCHITECTURE_AND_REFACTORING_BENCHMARKS.md) | Decoupled plugin event buses, FSM state engines, $O(1)$ LFU memory caches, legacy refactoring | 5 Prompts | Expert / Nightmare |
-| 05. [`05_DEBUGGING_AND_HALLUCINATION_TRAPS.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/05_DEBUGGING_AND_HALLUCINATION_TRAPS.md) | Concurrency race condition audits, memory leak traps, non-existent API probes, C buffer overflow traps | 5 Prompts | Expert / Frontier |
-| 06. [`06_MULTI_AGENT_AND_WORKFLOW_ORCHESTRATION.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/06_MULTI_AGENT_AND_WORKFLOW_ORCHESTRATION.md) | Hierarchical multi-agent teams, self-healing infrastructure agents, browser DOM trajectory auditors | 5 Prompts | Expert / Frontier |
-| 07. [`07_CYBERSECURITY_REVERSE_ENGINEERING_AND_EXPLOITS.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/07_CYBERSECURITY_REVERSE_ENGINEERING_AND_EXPLOITS.md) | JIT heap grooming analysis, memory safety scanners, crypto audits, sandbox escape probes | 5 Prompts | Nightmare / Frontier |
-| 08. [`08_DATABASE_INTERNALS_AND_STORAGE_ENGINES.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/08_DATABASE_INTERNALS_AND_STORAGE_ENGINES.md) | Write-Ahead Log (WAL) engines, MVCC concurrency controllers, B+ Tree index structures, SQL parsers | 5 Prompts | Expert / Frontier |
-| 09. [`09_COMPILERS_JIT_AND_BYTECODE_VIRTUAL_MACHINES.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/09_COMPILERS_JIT_AND_BYTECODE_VIRTUAL_MACHINES.md) | Stack-based bytecode VMs, register allocators, Pratt expression parsers, JIT code generators | 5 Prompts | Expert / Frontier |
-| 10. [`10_QUANT_FINANCE_ORDERBOOK_AND_HIGH_FREQUENCY_TRADING.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/10_QUANT_FINANCE_ORDERBOOK_AND_HIGH_FREQUENCY_TRADING.md) | $O(1)$ L3 Matching engine orderbook, FIX 4.2 protocol parsers, VWAP/TWAP execution algorithms | 5 Prompts | Expert / Nightmare |
+| Category File | Target Domain & Focus Area | Difficulty Tier |
+|---|---|---|
+| 01. [`01_TERMINAL_AND_SHELL_BENCHMARKS.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/01_TERMINAL_AND_SHELL_BENCHMARKS.md) | Async CLI pipelines, POSIX process signals, procfs inspection, log analysis, TUI apps | Expert / Nightmare |
+| 02. [`02_UI_UX_AND_AESTHETICS_BENCHMARKS.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/02_UI_UX_AND_AESTHETICS_BENCHMARKS.md) | Glassmorphic design tokens, WebGL audio shaders, dynamic SVG math graphs, fluid micro-animations | Expert / Nightmare |
+| 03. [`03_CORE_LOGIC_AND_ALGORITHMS_BENCHMARKS.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/03_CORE_LOGIC_AND_ALGORITHMS_BENCHMARKS.md) | Custom compiler AST parsers, zero-copy lock-free ring buffers, Raft consensus, DAG task engines | Expert / Frontier |
+| 04. [`04_SYSTEM_ARCHITECTURE_AND_REFACTORING_BENCHMARKS.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/04_SYSTEM_ARCHITECTURE_AND_REFACTORING_BENCHMARKS.md) | Decoupled plugin event buses, FSM state engines, $O(1)$ LFU memory caches, legacy refactoring | Expert / Nightmare |
+| 05. [`05_DEBUGGING_AND_HALLUCINATION_TRAPS.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/05_DEBUGGING_AND_HALLUCINATION_TRAPS.md) | Concurrency race condition audits, memory leak traps, non-existent API probes, C buffer overflow traps | Expert / Frontier |
+| 06. [`06_MULTI_AGENT_AND_WORKFLOW_ORCHESTRATION.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/06_MULTI_AGENT_AND_WORKFLOW_ORCHESTRATION.md) | Hierarchical multi-agent teams, self-healing infrastructure agents, browser DOM trajectory auditors | Expert / Frontier |
+| 07. [`07_CYBERSECURITY_REVERSE_ENGINEERING_AND_EXPLOITS.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/07_CYBERSECURITY_REVERSE_ENGINEERING_AND_EXPLOITS.md) | JIT heap grooming analysis, memory safety scanners, crypto audits, ELF binary hardening | Nightmare / Frontier |
+| 08. [`08_DATABASE_INTERNALS_AND_STORAGE_ENGINES.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/08_DATABASE_INTERNALS_AND_STORAGE_ENGINES.md) | Write-Ahead Logging (WAL) & ARIES crash recovery engines, B+ Tree page split/merge engines | Expert / Frontier |
+| 09. [`09_COMPILERS_JIT_AND_BYTECODE_VIRTUAL_MACHINES.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/09_COMPILERS_JIT_AND_BYTECODE_VIRTUAL_MACHINES.md) | Stack-based Bytecode Virtual Machine with GC in C++, Pratt parser & AST constant folding passes | Expert / Frontier |
+| 10. [`10_QUANT_FINANCE_ORDERBOOK_AND_HIGH_FREQUENCY_TRADING.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/10_QUANT_FINANCE_ORDERBOOK_AND_HIGH_FREQUENCY_TRADING.md) | $O(1)$ L3 Limit Order Book matching engine in C++, FIX 4.2 protocol session encoders/decoders | Expert / Nightmare |
+| 11. [`11_LINUX_KERNEL_EBPF_AND_SYSTEMS.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/11_LINUX_KERNEL_EBPF_AND_SYSTEMS.md) | eBPF XDP DDoS packet filters, BPF ring buffers, Linux Character Device Drivers with spinlocks | Nightmare / Frontier |
+| 12. [`12_DISTRIBUTED_SYSTEMS_CONSENSUS_AND_CRDTS.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/12_DISTRIBUTED_SYSTEMS_CONSENSUS_AND_CRDTS.md) | State/Operation-based CRDTs (LWW-Element-Set, RGA Collaborative Text), Vector Clock causality | Expert / Frontier |
+| 13. [`13_MACHINE_LEARNING_ENGINES_AND_AUTODIFF.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/13_MACHINE_LEARNING_ENGINES_AND_AUTODIFF.md) | Zero-dependency Reverse-Mode Autograd Tensor Engine, Neural Network MLP backprop from scratch | Nightmare / Frontier |
+| 14. [`14_WEBASSEMBLY_PARSERS_AND_COMPILERS.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/14_WEBASSEMBLY_PARSERS_AND_COMPILERS.md) | Pure Python WebAssembly (`.wasm`) binary module parser, LEB128 decoder & stack interpreter | Nightmare / Frontier |
+| 15. [`15_PHYSICS_ENGINES_AND_NUMERICAL_SOLVERS.md`](file:///Users/sachinkumar/Desktop/all-github/sachin6174/Ai-generated/15_PHYSICS_ENGINES_AND_NUMERICAL_SOLVERS.md) | 2D Rigid Body Physics Engine, SAT Collision Detection, Impulse-based contact resolution | Nightmare / Frontier |
 
 ---
 
@@ -63,7 +68,7 @@ Grade model responses against this strict rubric:
 
 ## ⚡ Instructions for AI Evaluation
 
-1. Open any benchmark file (`01_...md` through `10_...md`).
+1. Open any benchmark file (`01_...md` through `15_...md`).
 2. Copy the entire prompt within the `Prompt Code Block`.
 3. Feed the prompt into the target AI model without altering wording.
 4. Run the code generated by the AI directly in your local environment.
