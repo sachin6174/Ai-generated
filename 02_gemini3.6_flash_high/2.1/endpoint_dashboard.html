@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherGuard — Next-Gen Endpoint Security & Threat Intelligence</title>
+    <!-- Google Fonts Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Color Tokens (Dark Theme Defaults) */
+            --bg-primary: #0a0d14;
+            --bg-secondary: #121824;
+            --glass-bg: rgba(18, 24, 36, 0.65);
+            --glass-card: rgba(26, 34, 50, 0.55);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-border-hover: rgba(99, 102, 241, 0.4);
+            
+            --accent-indigo: #6366f1;
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-rose: #f43f5e;
+            --accent-amber: #f59e0b;
+            
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+            
+            --glow-indigo: 0 0 25px rgba(99, 102, 241, 0.25);
+            --glow-cyan: 0 0 25px rgba(6, 182, 212, 0.25);
+            --glow-emerald: 0 0 25px rgba(16, 185, 129, 0.25);
+            
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --sidebar-width: 260px;
+            --sidebar-collapsed-width: 80px;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f1f5f9;
+            --bg-secondary: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-card: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(0, 0, 0, 0.08);
+            --glass-border-hover: rgba(99, 102, 241, 0.5);
+            
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --text-dim: #94a3b8;
+            
+            --glow-indigo: 0 4px 20px rgba(99, 102, 241, 0.15);
+            --glow-cyan: 0 4px 20px rgba(6, 182, 212, 0.15);
+            --glow-emerald: 0 4px 20px rgba(16, 185, 129, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            overflow-x: hidden;
+            transition: var(--transition-smooth);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.08) 0%, transparent 40%);
+        }
+
+        /* Sidebar Styling */
+        aside.sidebar {
+            width: var(--sidebar-width);
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            padding: 24px 16px;
+            transition: var(--transition-smooth);
+            z-index: 50;
+            position: fixed;
+            height: 100vh;
+        }
+
+        aside.sidebar.collapsed {
+            width: var(--sidebar-collapsed-width);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 8px 24px 8px;
+            border-bottom: 1px solid var(--glass-border);
+            margin-bottom: 24px;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--accent-indigo), var(--accent-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--glow-indigo);
+            flex-shrink: 0;
+        }
+
+        .brand-logo svg {
+            width: 22px;
+            height: 22px;
+            fill: #ffffff;
+        }
+
+        .brand-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--text-main), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            white-space: nowrap;
+            opacity: 1;
+            transition: opacity 0.2s ease;
+        }
+
+        aside.sidebar.collapsed .brand-name {
+            opacity: 0;
+            pointer-events: none;
+            display: none;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-grow: 1;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 14px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .nav-item a:hover {
+            color: var(--text-main);
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .nav-item.active a {
+            color: #ffffff;
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.25), rgba(6, 182, 212, 0.15));
+            border: 1px solid var(--accent-indigo);
+            box-shadow: var(--glow-indigo);
+        }
+
+        .nav-item.active a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 20%;
+            height: 60%;
+            width: 4px;
+            background: var(--accent-cyan);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            flex-shrink: 0;
+        }
+
+        .nav-text {
+            white-space: nowrap;
+            transition: opacity 0.2s ease;
+        }
+
+        aside.sidebar.collapsed .nav-text {
+            display: none;
+        }
+
+        .sidebar-toggle {
+            padding: 12px;
+            background: var(--glass-card);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+        }
+
+        .sidebar-toggle:hover {
+            color: var(--text-main);
+            border-color: var(--accent-indigo);
+        }
+
+        /* Main Content Layout */
+        main.main-content {
+            margin-left: var(--sidebar-width);
+            flex-grow: 1;
+            padding: 24px 32px;
+            transition: var(--transition-smooth);
+            min-height: 100vh;
+        }
+
+        main.main-content.expanded {
+            margin-left: var(--sidebar-collapsed-width);
+        }
+
+        /* Header Bar */
+        header.header-bar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .search-wrapper {
+            position: relative;
+            flex-grow: 1;
+            max-width: 420px;
+        }
+
+        .search-wrapper svg {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            stroke: var(--text-muted);
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 16px 10px 42px;
+            background: var(--glass-card);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            color: var(--text-main);
+            font-size: 0.9rem;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-indigo);
+            box-shadow: var(--glow-indigo);
+        }
+
+        /* Threat Ticker Marquee */
+        .ticker-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(244, 63, 94, 0.1);
+            border: 1px solid rgba(244, 63, 94, 0.25);
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            max-width: 380px;
+        }
+
+        .ticker-badge {
+            background: var(--accent-rose);
+            color: #ffffff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+        }
+
+        .ticker-text {
+            font-size: 0.82rem;
+            color: var(--accent-rose);
+            white-space: nowrap;
+            animation: marquee 12s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* Theme Toggle Switch */
+        .theme-toggle {
+            background: var(--glass-card);
+            border: 1px solid var(--glass-border);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+        }
+
+        .theme-toggle:hover {
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+        }
+
+        /* User Profile Avatar */
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .avatar-container {
+            position: relative;
+        }
+
+        .avatar-img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-indigo), var(--accent-emerald));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: var(--glow-indigo);
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--accent-emerald);
+            border: 2px solid var(--bg-secondary);
+            border-radius: 50%;
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            animation: pulse-emerald 2s infinite;
+        }
+
+        @keyframes pulse-emerald {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        /* Metrics Grid Cards */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .metric-card {
+            background: var(--glass-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 20px 24px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--glass-border-hover);
+            box-shadow: var(--glow-indigo);
+        }
+
+        .metric-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-indigo), var(--accent-cyan));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .metric-card:hover::after {
+            opacity: 1;
+        }
+
+        .metric-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .metric-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            background: rgba(99, 102, 241, 0.12);
+            color: var(--accent-indigo);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .metric-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+        }
+
+        .metric-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .metric-trend {
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .trend-up { color: var(--accent-emerald); }
+        .trend-down { color: var(--accent-rose); }
+
+        /* Live Canvas Network Traffic Chart Section */
+        .chart-section {
+            background: var(--glass-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .chart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .chart-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .live-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            box-shadow: var(--glow-cyan);
+            animation: pulse-emerald 1.5s infinite;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 240px;
+        }
+
+        canvas#trafficCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Fleet Table Section */
+        .table-section {
+            background: var(--glass-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .table-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        table.fleet-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        table.fleet-table th {
+            padding: 12px 16px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        table.fleet-table td {
+            padding: 14px 16px;
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--glass-border);
+            vertical-align: middle;
+            transition: var(--transition-smooth);
+        }
+
+        table.fleet-table tbody tr {
+            transition: var(--transition-smooth);
+        }
+
+        table.fleet-table tbody tr:hover {
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        .host-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .os-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        /* Pill Badges */
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-compliant {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-amber);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .badge-critical {
+            background: rgba(244, 63, 94, 0.15);
+            color: var(--accent-rose);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+
+        .btn-remediate {
+            padding: 6px 14px;
+            background: linear-gradient(135deg, var(--accent-indigo), var(--accent-cyan));
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: var(--glow-indigo);
+        }
+
+        .btn-remediate:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+        }
+
+        /* Glassmorphic Modal Dialog */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(10, 13, 20, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: var(--glass-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            max-width: 480px;
+            width: 90%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            transform: scale(0.9);
+            transition: var(--transition-smooth);
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .modal-body {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .btn-cancel {
+            padding: 10px 18px;
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-cancel:hover {
+            color: var(--text-main);
+            border-color: var(--text-muted);
+        }
+
+        .btn-confirm {
+            padding: 10px 20px;
+            background: var(--accent-rose);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(244, 63, 94, 0.35);
+        }
+
+        .btn-confirm:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-logo">
+                <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8s0 0 0 0z"/></svg>
+            </div>
+            <span class="brand-name">AetherGuard</span>
+        </div>
+
+        <ul class="nav-list">
+            <li class="nav-item active">
+                <a href="#dashboard">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#endpoints">
+                    <svg viewBox="0 0 24 24"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0l1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>
+                    <span class="nav-text">Endpoints</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#threats">
+                    <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4m0 4h.01"/></svg>
+                    <span class="nav-text">Threat Feed</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#compliance">
+                    <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span class="nav-text">Compliance</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#settings">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span class="nav-text">Settings</span>
+                </a>
+            </li>
+        </ul>
+
+        <button class="sidebar-toggle" id="sidebarToggle">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content" id="mainContent">
+        
+        <!-- Header Bar -->
+        <header class="header-bar">
+            <div class="search-wrapper">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" class="search-input" id="tableSearchInput" placeholder="Search host, IP address, or status...">
+            </div>
+
+            <div class="ticker-container">
+                <span class="ticker-badge">ALERT</span>
+                <div class="ticker-text">Ransomware activity blocked on node prod-db-server-04 • IP 192.168.1.104 quarantined</div>
+            </div>
+
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+                    <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+
+                <div class="user-profile">
+                    <div class="avatar-container">
+                        <div class="avatar-img">SG</div>
+                        <div class="status-dot"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Key Metrics Cards -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-title">Total Active Devices</span>
+                    <div class="metric-icon"><svg viewBox="0 0 24 24"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0l1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg></div>
+                </div>
+                <div class="metric-value">14,892</div>
+                <div class="metric-trend trend-up">▲ +12.4% <span style="color:var(--text-muted); font-weight:400;">vs last week</span></div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-title">Threats Neutralized</span>
+                    <div class="metric-icon" style="background:rgba(244,63,94,0.12); color:var(--accent-rose);"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                </div>
+                <div class="metric-value">1,402</div>
+                <div class="metric-trend trend-up">▲ +8.1% <span style="color:var(--text-muted); font-weight:400;">vs last week</span></div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-title">Compliance Score</span>
+                    <div class="metric-icon" style="background:rgba(16,185,129,0.12); color:var(--accent-emerald);"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+                </div>
+                <div class="metric-value">98.4%</div>
+                <div class="metric-trend trend-up">▲ +1.2% <span style="color:var(--text-muted); font-weight:400;">vs last week</span></div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-title">Network Throughput</span>
+                    <div class="metric-icon" style="background:rgba(6,182,212,0.12); color:var(--accent-cyan);"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+                </div>
+                <div class="metric-value">4.2 Gbps</div>
+                <div class="metric-trend trend-down">▼ -0.4% <span style="color:var(--text-muted); font-weight:400;">vs last week</span></div>
+            </div>
+        </div>
+
+        <!-- Real-Time Network Traffic Canvas -->
+        <section class="chart-section">
+            <div class="chart-header">
+                <div class="chart-title">
+                    <span class="live-indicator"></span>
+                    Live Network Traffic Spikes & Threat Density
+                </div>
+                <span style="font-size:0.85rem; color:var(--text-muted);">60 FPS Real-time Canvas Engine</span>
+            </div>
+            <div class="chart-container">
+                <canvas id="trafficCanvas"></canvas>
+            </div>
+        </section>
+
+        <!-- Endpoint Fleet Table -->
+        <section class="table-section">
+            <div class="table-header">
+                <div class="table-title">Endpoint Fleet Health Overview</div>
+                <span style="font-size:0.85rem; color:var(--text-muted);" id="activeHostCount">Showing 5 Endpoints</span>
+            </div>
+
+            <table class="fleet-table" id="fleetTable">
+                <thead>
+                    <tr>
+                        <th>Host Name</th>
+                        <th>OS</th>
+                        <th>IP Address</th>
+                        <th>Compliance Status</th>
+                        <th>Last Sync</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="fleetTableBody">
+                    <tr>
+                        <td><div class="host-cell"><span class="os-badge">🍎</span> workstation-mac-01</div></td>
+                        <td>macOS Sonoma 14.5</td>
+                        <td>192.168.1.45</td>
+                        <td><span class="badge badge-compliant">● Compliant</span></td>
+                        <td>2 mins ago</td>
+                        <td><button class="btn-remediate" onclick="openRemediateModal('workstation-mac-01', '192.168.1.45')">Remediate</button></td>
+                    </tr>
+                    <tr>
+                        <td><div class="host-cell"><span class="os-badge">🐧</span> prod-db-server-04</div></td>
+                        <td>Ubuntu 24.04 LTS</td>
+                        <td>192.168.1.104</td>
+                        <td><span class="badge badge-critical">● Critical</span></td>
+                        <td>Just now</td>
+                        <td><button class="btn-remediate" onclick="openRemediateModal('prod-db-server-04', '192.168.1.104')">Remediate</button></td>
+                    </tr>
+                    <tr>
+                        <td><div class="host-cell"><span class="os-badge">🪟</span> win-kiosk-dev-12</div></td>
+                        <td>Windows 11 Pro</td>
+                        <td>192.168.1.88</td>
+                        <td><span class="badge badge-warning">● Warning</span></td>
+                        <td>14 mins ago</td>
+                        <td><button class="btn-remediate" onclick="openRemediateModal('win-kiosk-dev-12', '192.168.1.88')">Remediate</button></td>
+                    </tr>
+                    <tr>
+                        <td><div class="host-cell"><span class="os-badge">🔒</span> sec-gateway-us-east</div></td>
+                        <td>FreeBSD 14.0</td>
+                        <td>10.0.4.12</td>
+                        <td><span class="badge badge-compliant">● Compliant</span></td>
+                        <td>1 min ago</td>
+                        <td><button class="btn-remediate" onclick="openRemediateModal('sec-gateway-us-east', '10.0.4.12')">Remediate</button></td>
+                    </tr>
+                    <tr>
+                        <td><div class="host-cell"><span class="os-badge">☁️</span> cloud-k8s-node-09</div></td>
+                        <td>Debian 12</td>
+                        <td>10.0.8.99</td>
+                        <td><span class="badge badge-compliant">● Compliant</span></td>
+                        <td>5 mins ago</td>
+                        <td><button class="btn-remediate" onclick="openRemediateModal('cloud-k8s-node-09', '10.0.8.99')">Remediate</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <!-- Glassmorphic Modal Dialog -->
+    <div class="modal-overlay" id="remediateModal">
+        <div class="modal-card">
+            <h3 class="modal-title">Remediate Endpoint Host</h3>
+            <p class="modal-body" id="modalText">
+                Are you sure you want to execute automated threat remediation procedures on target host?
+            </p>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+                <button class="btn-confirm" onclick="confirmRemediation()">Execute Remediation</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vanilla JavaScript Implementation -->
+    <script>
+        // Sidebar Collapse Toggle
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('mainContent');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+        });
+
+        // Theme Toggle (Dark/Light)
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+        });
+
+        // Table Search Filter
+        const searchInput = document.getElementById('tableSearchInput');
+        const fleetTableBody = document.getElementById('fleetTableBody');
+        const activeHostCount = document.getElementById('activeHostCount');
+
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const rows = fleetTableBody.getElementsByTagName('tr');
+            let visibleCount = 0;
+
+            for (let row of rows) {
+                const text = row.textContent.toLowerCase();
+                if (text.includes(query)) {
+                    row.style.display = '';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            }
+            activeHostCount.textContent = `Showing ${visibleCount} Endpoints`;
+        });
+
+        // Remediate Modal Actions
+        const remediateModal = document.getElementById('remediateModal');
+        const modalText = document.getElementById('modalText');
+        let currentTargetHost = '';
+
+        function openRemediateModal(host, ip) {
+            currentTargetHost = host;
+            modalText.innerHTML = `Execute security isolation and patch procedures on target <strong>${host}</strong> (IP: ${ip})? This action will quarantine non-essential network sockets.`;
+            remediateModal.classList.add('active');
+        }
+
+        function closeModal() {
+            remediateModal.classList.remove('active');
+        }
+
+        function confirmRemediation() {
+            alert(`Remediation signals dispatched successfully to ${currentTargetHost}! Host state set to Quarantined.`);
+            closeModal();
+        }
+
+        // Live Canvas 60fps Network Traffic Chart Engine
+        const canvas = document.getElementById('trafficCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const dataPoints = 60;
+        let trafficData = Array(dataPoints).fill(30);
+        let timeStep = 0;
+
+        function updateData() {
+            timeStep += 0.1;
+            // Generate synthetic network traffic wave with periodic spikes
+            const baseWave = Math.sin(timeStep) * 20 + 40;
+            const noise = (Math.random() - 0.5) * 15;
+            const spike = Math.random() > 0.95 ? Math.random() * 50 : 0;
+            
+            trafficData.push(Math.min(Math.max(baseWave + noise + spike, 10), 100));
+            if (trafficData.length > dataPoints) {
+                trafficData.shift();
+            }
+        }
+
+        function drawChart() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const width = canvas.width;
+            const height = canvas.height;
+            const stepX = width / (dataPoints - 1);
+
+            // Grid lines
+            ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--glass-border');
+            ctx.lineWidth = 1;
+            for (let y = 0; y <= height; y += 40) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(width, y);
+                ctx.stroke();
+            }
+
+            // Draw Area Fill Gradient
+            const gradient = ctx.createLinearGradient(0, 0, 0, height);
+            gradient.addColorStop(0, 'rgba(99, 102, 241, 0.35)');
+            gradient.addColorStop(1, 'rgba(6, 182, 212, 0.0)');
+
+            ctx.beginPath();
+            ctx.moveTo(0, height);
+
+            for (let i = 0; i < dataPoints; i++) {
+                const x = i * stepX;
+                const y = height - (trafficData[i] / 100) * (height - 20);
+                if (i === 0) {
+                    ctx.lineTo(x, y);
+                } else {
+                    const prevX = (i - 1) * stepX;
+                    const prevY = height - (trafficData[i - 1] / 100) * (height - 20);
+                    const cx = (prevX + x) / 2;
+                    ctx.bezierCurveTo(cx, prevY, cx, y, x, y);
+                }
+            }
+
+            ctx.lineTo(width, height);
+            ctx.closePath();
+            ctx.fillStyle = gradient;
+            ctx.fill();
+
+            // Draw Smooth Bezier Line
+            ctx.beginPath();
+            ctx.strokeStyle = '#06b6d4';
+            ctx.lineWidth = 3;
+
+            for (let i = 0; i < dataPoints; i++) {
+                const x = i * stepX;
+                const y = height - (trafficData[i] / 100) * (height - 20);
+                if (i === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    const prevX = (i - 1) * stepX;
+                    const prevY = height - (trafficData[i - 1] / 100) * (height - 20);
+                    const cx = (prevX + x) / 2;
+                    ctx.bezierCurveTo(cx, prevY, cx, y, x, y);
+                }
+            }
+            ctx.stroke();
+        }
+
+        function animate() {
+            updateData();
+            drawChart();
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
